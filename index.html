@@ -26,7 +26,6 @@
     <a href="#measure">Measure</a>
     <a href="#fails">Failures</a>
     <a href="#cases">Cases</a>
-    <a href="#boundary">Boundary</a>
     <a href="#run">Run it</a>
   </nav>
   <div class="runstate" id="runstate" title="Where the model runs">
@@ -40,7 +39,7 @@
     <div class="wrap">
       <p class="eyebrow">ML Build Challenge 4 &middot; job-ad fraud detection &middot; EMSCAD</p>
       <h1>Paste the ad.<br />See the con.</h1>
-      <p class="lede">PostGuard scores a job posting for fraud risk, right here in your browser, and shows the exact words and missing details that moved the score. The model is a measured classifier, not a magic detector, and the numbers below are the ones it actually earned. Every verdict also comes with its price: this page measures what it takes to move the score, and publishes it.</p>
+      <p class="lede">PostGuard scores a job posting for fraud risk, right here in your browser, and shows the exact words and missing details that moved the score. The model is a measured classifier, not a magic detector, and the numbers below are the ones it actually earned.</p>
       <ul class="figures" aria-label="Held-out results">
         <li><span class="fig">0.954</span><span class="figlab">PR-AUC, held-out</span></li>
         <li><span class="fig">108<span class="figsub">/130</span></span><span class="figlab">scams caught</span></li>
@@ -118,8 +117,6 @@
           </div>
         </div>
 
-        <div class="lab" id="lab" hidden></div>
-
         <div class="desk-foot">
           <span>The artifact is the fitted pipeline exported to JSON and run by plain JavaScript on this page. No request leaves your browser.</span>
           <a href="#run">How to run it yourself</a>
@@ -134,7 +131,7 @@
         <h2>Two real ads, one model apart</h2>
         <p>Both of these are postings from the held-out test split, scored by the model above the moment this section loads. One is labelled fraudulent in EMSCAD, the other is not.</p>
       </div>
-      <div class="pair-grid is-loading" id="pair-grid">
+      <div class="pair-grid is-loading">
         <article class="card" data-example="real">
           <div class="card-top">
             <span class="tag tag-real">labelled real</span>
@@ -166,43 +163,6 @@
       </div>
       <div class="case-grid is-loading" id="case-grid">Loading the case studies&hellip;</div>
       <p class="note">The structured chips on each card (logo, company profile, salary, screening questions) are context, not inputs: this model reads the text and the nine signals it derives from the form. Where the two disagree, the text wins - which is exactly what case 4 shows.</p>
-    </div>
-  </section>
-
-  <section class="boundary" id="boundary">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">The part other detectors leave out</p>
-        <h2>What it would take to fool it</h2>
-        <p id="audit-lede">Loading the audit&hellip;</p>
-      </div>
-
-      <div class="audit">
-        <div class="tablewrap" tabindex="0" role="region" aria-label="Evasion audit on the held-out split, scrollable">
-          <table class="audit-table">
-            <thead>
-              <tr><th>Edit made to the posting</th><th class="num">Scams that pass</th><th class="num">Share</th><th class="bar-head"></th></tr>
-            </thead>
-            <tbody id="audit-body"><tr><td colspan="4">Loading the audit&hellip;</td></tr></tbody>
-          </table>
-        </div>
-        <div class="rule" id="audit-rule"></div>
-      </div>
-
-      <div class="demo-wrap">
-        <div class="demo-head">
-          <h3>Three held-out scams, attacked live</h3>
-          <p>Each card is a posting the model catches, scored by the engine on this page. Press an edit and the same engine re-scores it. Nothing is mocked up; the numbers are what the model does.</p>
-        </div>
-        <div class="demo-grid" id="demo-grid"><p class="note">Loading&hellip;</p></div>
-      </div>
-
-      <div class="method">
-        <h3>How this was measured</h3>
-        <p>The same 2,682 held-out postings the table above is measured on, scored by <code>engine.js</code> with <code>model.json</code>: the exact scorer this page runs. The audit only ever edits the posting and re-scores it; the weights, the threshold and the calibration are untouched. Delete-the-sentence is greedy: at each step the model removes the sentence whose absence lowers its own score most, which is the cheapest rewrite, not a realistic one.</p>
-        <p>Reproduce it: <code>python audit.py</code> rebuilds the held-out split from EMSCAD and <code>node audit.js</code> runs every attack and writes <code>boundary.json</code>, the file this section reads. Both are in the repo.</p>
-        <p class="note">The browser export is a smaller fit than the notebook's: it flags 109 of the 130 scams and 4 real ads, where the recorded run flags 108 and 6. Every number in this section is the browser engine's, so the page and the audit cannot disagree.</p>
-      </div>
     </div>
   </section>
 
@@ -254,7 +214,7 @@
         <h2>Where it fails</h2>
         <p>The recorded run flagged 6 of 2,552 real postings and missed 22 of 130 scams. Both kinds of error are below, scored live by the model on this page, with their ground truth on the label.</p>
       </div>
-      <div class="pair-grid is-loading" id="pair-grid">
+      <div class="pair-grid is-loading">
         <article class="card" data-example="false_positive">
           <div class="card-top">
             <span class="tag tag-real">ground truth: real</span>
@@ -360,6 +320,5 @@ uvicorn app:app --port 8000
 
 <script src="engine.js"></script>
 <script src="app.js"></script>
-<script src="boundary.js"></script>
 </body>
 </html>
