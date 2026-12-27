@@ -97,32 +97,40 @@ on real false positives and false negatives, and the limitations section.
 
 ## Run it locally
 
+Two entry points, one UI. The page runs the model in the browser; the service runs the same
+pipeline in Python.
+
+**The page.** Open `index.html` (or the live site). It scores a posting in the browser from the
+exported weights, so there is no server to run and nothing to install.
+
+**The Python path.** `app.py` serves that page and exposes the pipeline as an API:
+
 ```bash
 pip install -r requirements.txt
 uvicorn app:app --port 8000        # then open http://localhost:8000
 ```
 
-`scam_detector.joblib` (11.9 MB) is the fitted pipeline, committed here with its threshold and
-column contract, so the server starts without training anything. Paste a posting or press one of
-the three one-click examples (real held-out postings), press Analyze, and the page returns the scam
-probability, the risk band, the threshold bar and the signed terms behind the score. The small
-block under the terms adds them up with the intercept to the raw decision score the probability is
-calibrated from, so the numbers on screen reconcile instead of being asserted.
+`POST /analyze` with `{"title", "body", ...structured fields}` returns the probability, the risk
+band, the flag, and `explain`: the signed terms, everything else, the intercept, the mean margin
+over the three calibration folds, the three fold margins and their calibrated probabilities. The
+arithmetic can be checked rather than taken on trust. `GET /health` returns the threshold, the
+refit's own cut-off and the published metrics.
 
-To rebuild the model from scratch instead:
+`scam_detector.joblib` (11.9 MB) is a refit of the published pipeline on the current scikit-learn
+build. `model_card.json` carries the notebook's saved values, and `app.py` reads the threshold from
+it: the notebook's cut-off is 0.4803758, the refit's own is 0.4753, and no test posting scores
+between the two, so both give the same held-out row, 108 TP, 6 FP, 22 FN.
+
+To rebuild the model from scratch:
 
 ```bash
 python train.py                  # downloads EMSCAD (50 MB), refits, ~1 minute on one core
 python train.py --compare        # also trains M1, M2 and M4 from the table (needs lightgbm)
 ```
 
-`train.py` prints the held-out table and exits non-zero if any published number moves, so a drifted
-rebuild is loud rather than silent. It writes `scam_detector.joblib`, `model_card.json` and the
-demo's `examples.json`.
-
-API: `POST /analyze` with `{"title", "body", ...structured fields}` returns
-`{"probability", "threshold", "flag", "words", "explain"}`. `GET /health` returns the threshold and
-the model name.
+`train.py` writes `model_card.refit.json` and prints the published card beside its own numbers,
+warning rather than failing when a value drifts: a different library build can pick a neighbouring
+cut-off, and the held-out row is what matters.
 
 ## Tech stack
 

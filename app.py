@@ -4,9 +4,9 @@
     python train.py          # only if scam_detector.joblib is missing
     uvicorn app:app --reload
 
-GET  /          the page
+GET  /          index.html (the page)
 POST /analyze   {"title", "body", ...structured fields} -> probability, band, terms
-GET  /health    {"status": "ok", "threshold": ...}
+GET  /health    {"status": "ok", "threshold", "refit_threshold", "metrics"}
 
 The probability comes from the fitted pipeline in scam_detector.joblib, not from a
 lookup table: the same posting always scores the same, and a posting the model has
@@ -26,7 +26,8 @@ from pydantic import BaseModel
 
 BASE = Path(__file__).resolve().parent
 MODEL_PATH = BASE / "scam_detector.joblib"
-PAGE_PATH = BASE / "page.html"
+CARD_PATH = BASE / "model_card.json"
+PAGE_PATH = BASE / "index.html"
 EXAMPLES_PATH = BASE / "examples.json"
 
 if not MODEL_PATH.exists():
@@ -37,12 +38,23 @@ if not MODEL_PATH.exists():
 
 art = joblib.load(MODEL_PATH)
 PIPE = art["pipeline"]
-THR = float(art["threshold"])
 COLS = art["columns"]
-CARD = {k: v for k, v in art.items() if k != "pipeline"}
+
+# The published cut-off and metrics come from model_card.json (the notebook's saved values).
+# The joblib is a refit, so it carries its own slightly different cut-off; both are reported.
+CARD = json.loads(CARD_PATH.read_text()) if CARD_PATH.exists() else {}
+THR = float(CARD.get("threshold", art["threshold"]))
+REFIT_THR = float(art["threshold"])
+METRICS = CARD.get("test_metrics", art.get("test_metrics", {}))
 
 EXAMPLES = json.loads(EXAMPLES_PATH.read_text()) if EXAMPLES_PATH.exists() else []
-PAGE = PAGE_PATH.read_text()
+def page_html() -> str:
+    if PAGE_PATH.exists():
+        return PAGE_PATH.read_text()
+    return ("<!doctype html><meta charset=utf-8><title>PostGuard</title>"
+            "<body style='font-family:system-ui;max-width:40rem;margin:3rem auto;line-height:1.5'>"
+            "<h1>PostGuard</h1><p>The page (index.html) is missing from this checkout. "
+            "The scoring API is up: <code>POST /analyze</code>, <code>GET /health</code>.</p>")
 
 app = FastAPI(title="PostGuard", description="Job posting scam detector")
 
@@ -108,11 +120,13 @@ def readable(name: str):
 
 
 def explain(row: pd.DataFrame, top: int = 5, bottom: int = 3) -> dict:
-    """Signed contributions to the raw decision score, so the numbers reconcile.
+    """Signed contributions, reconciled to the mean margin over the calibration folds.
 
-    For a calibrated LinearSVC the probability is a Platt-scaled function of the
-    decision score. The score is intercept + sum(feature value x coefficient); this
-    splits that sum into the terms shown, everything else, and the intercept.
+    The published score is the average of three Platt-calibrated folds, so no single
+    additive decomposition sums to it. What does sum exactly is the mean margin:
+    mean_f(coef_f . x + intercept_f). This splits that sum into the terms shown,
+    everything else and the intercept, and reports the three fold margins and the
+    three calibrated probabilities next to it, so every number can be checked.
     """
     feats = np.array(PIPE.named_steps["features"].get_feature_names_out())
     X = PIPE.named_steps["features"].transform(row).tocsr()
@@ -121,13 +135,15 @@ def explain(row: pd.DataFrame, top: int = 5, bottom: int = 3) -> dict:
     if hasattr(clf, "coef_"):
         coef = clf.coef_[0]
         intercept = float(clf.intercept_[0])
-        folds = 1
-    else:  # CalibratedClassifierCV: average the raw margins over the calibration folds
+        margins = [float(X.dot(coef)[0] + intercept)]
+        fold_probs = [float(PIPE.predict_proba(row)[0, 1])]
+    else:  # CalibratedClassifierCV: one fitted LinearSVC and one sigmoid per fold
         estimators = [getattr(c, "estimator", getattr(c, "base_estimator", None))
                       for c in clf.calibrated_classifiers_]
         coef = np.mean([e.coef_[0] for e in estimators], axis=0)
         intercept = float(np.mean([e.intercept_[0] for e in estimators]))
-        folds = len(estimators)
+        margins = [float(X.dot(e.coef_[0])[0] + e.intercept_[0]) for e in estimators]
+        fold_probs = [float(c.predict_proba(X)[0, 1]) for c in clf.calibrated_classifiers_]
 
     r = X[0]
     contrib = np.zeros(X.shape[1], dtype=np.float64)
@@ -156,19 +172,34 @@ def explain(row: pd.DataFrame, top: int = 5, bottom: int = 3) -> dict:
         "negative": negatives,
         "rest": round(rest, 3),
         "intercept": round(intercept, 3),
-        "score": round(intercept + float(contrib.sum()), 3),
-        "folds": folds,
+        "margin": round(intercept + float(contrib.sum()), 4),
+        "margins": [round(m, 4) for m in margins],
+        "fold_probabilities": [round(p, 4) for p in fold_probs],
+        "probability": round(float(np.mean(fold_probs)), 4),
+        "folds": len(margins),
     }
+
+
+def band(prob: float) -> str:
+    if prob >= 0.75:
+        return "high"
+    if prob >= THR:
+        return "borderline"
+    if prob >= 0.15:
+        return "likely-legitimate"
+    return "low"
 
 
 @app.get("/", response_class=HTMLResponse)
 def index():
-    return PAGE
+    return page_html()
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "threshold": THR, "model": CARD.get("model_name")}
+    return {"status": "ok", "threshold": THR, "refit_threshold": REFIT_THR,
+            "model": CARD.get("model_name", art.get("model_name")),
+            "metrics": METRICS}
 
 
 @app.get("/examples")
@@ -183,5 +214,5 @@ def analyze(post: Post):
         raise HTTPException(status_code=400, detail="Paste a posting or load an example first.")
     row = make_row(post)
     prob = float(PIPE.predict_proba(row)[0, 1])
-    return {"probability": prob, "threshold": THR, "flag": prob >= THR,
+    return {"probability": prob, "threshold": THR, "flag": prob >= THR, "band": band(prob),
             "words": int(row["n_words"].iloc[0]), "explain": explain(row)}

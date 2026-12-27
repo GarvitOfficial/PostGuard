@@ -1,20 +1,21 @@
 {
-  "threshold": 0.47531201639014103,
+  "source": "Notebook kaggle.com/code/garvitofficial/catching-fraudulent-job-postings (version 2, last run 2026-12-24). These are its saved values, copied from the run's metrics_test.csv and model_card.json.",
   "model_name": "M3  TF-IDF word + char + meta + LinearSVC (calibrated)",
   "seed": 42,
+  "threshold": 0.4803758181871311,
   "test_metrics": {
-    "model": "M3  TF-IDF word + char + meta + LinearSVC (calibrated)",
-    "threshold": 0.475,
+    "threshold": 0.48,
     "precision": 0.9473684210526315,
     "recall": 0.8307692307692308,
     "f1": 0.8852459016393442,
-    "roc_auc": 0.9944508078128769,
-    "pr_auc": 0.9548105461085833,
-    "tp": 108.0,
-    "fp": 6.0,
-    "fn": 22.0,
-    "tn": 2546.0
+    "roc_auc": 0.9942759826380516,
+    "pr_auc": 0.9542294343077998,
+    "tp": 108,
+    "fp": 6,
+    "fn": 22,
+    "tn": 2546
   },
+  "refit_note": "scam_detector.joblib in this repo is a refit of the same pipeline, seed and split on the current scikit-learn build. Its own F1-maximising cut-off is 0.4753 and its PR-AUC 0.9548. No test posting scores between 0.4753 and 0.4804, so both cut-offs give the same held-out row: 108 TP, 6 FP, 22 FN.",
   "columns": {
     "all": [
       "text",
