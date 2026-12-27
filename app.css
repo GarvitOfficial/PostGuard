@@ -533,3 +533,12 @@ section[id],main[id]{scroll-margin-top:74px}
   .lab-list li{grid-template-columns:1fr 54px 54px;row-gap:2px}
   .lab-x{grid-column:1 / -1;text-align:left}
 }
+
+.audit .tablewrap{overflow-y:hidden}
+.audit .tablewrap::after{display:none}
+@media (max-width:760px){
+  .audit-table{table-layout:fixed;width:100%}
+  .audit-table th,.audit-table td{padding:11px 10px;white-space:normal}
+  .audit-table .num{width:74px;white-space:nowrap}
+  .audit-table th:first-child,.audit-table td:first-child{max-width:none}
+}
