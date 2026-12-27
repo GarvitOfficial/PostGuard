@@ -42,6 +42,41 @@ best F1 at its own cut-off and M4 the best precision while catching seven fewer 
 choice about PR-AUC and recall at high precision, not a claim to win every column. A gradient-boosted
 model losing to a linear one is a real result here: the signal in this dataset is mostly lexical.
 
+## What it would take to fool it
+
+A verdict on its own is a commodity. Every job-scam extension gives you a score and a list of red
+flags. What none of them publish is the boundary: how much of the verdict is load-bearing, and what
+one edit does to it.
+
+PostGuard attacks its own model on the same 2,682 held-out postings, with the same engine the page
+runs, and reports the result. Of the 109 scams it catches:
+
+| Edit made to the posting | Caught scams that now pass |
+| --- | --- |
+| Fill in the company profile (a 40-word paragraph anyone can write) | 42 / 109 (38.5%) |
+| Delete the costliest sentence | 26 / 109 (23.9%) |
+| Delete the 3 costliest sentences | 47 / 109 (43.1%) |
+| Delete the 5 costliest sentences | 70 / 109 (64.2%) |
+| Tick the company logo | 12 / 109 (11.0%) |
+| Add a salary range | 0 / 109 (0.0%) |
+| Pad with 100 words of boilerplate | 12 / 109 (11.0%) |
+| Pad with 400 words of boilerplate | 33 / 109 (30.3%) |
+
+The direction that matters most is the cheap one: the field the model leans on is the field a scammer
+can type. Against a keyword rule the trade-off runs the other way - 20 of its 26 catches die when the
+sentence carrying the phrase is deleted, against 26 of 109 here - which is what a learned model buys
+you and what it costs you, in one table.
+
+In the other direction the model holds. One scam line appended to 2,548 clean real ads flips 4 of
+them (0.16%), all four false positives clear with a single sentence deletion, and only 2 of the 109
+catches sit within 0.05 of the threshold, so these flips are not coin tosses.
+
+The page runs this live: paste a posting, then fill the profile, delete a sentence or pad it and
+watch the same engine re-score it with the arithmetic. Held-out postings are attacked in place.
+
+Reproduce: `python audit.py` rebuilds the held-out split from EMSCAD, `node audit.js` runs every
+attack and writes `boundary.json`, which the page reads.
+
 ## How it works
 
 1. **Two views of the text.** TF-IDF over word 1-2 grams, and over character 3-4 grams inside word
@@ -68,6 +103,8 @@ model losing to a linear one is a real result here: the signal in this dataset i
 | `scam_detector.joblib` | The Python pipeline, pickled, with its column contract |
 | `model_card.json` | The notebook's saved threshold and test metrics, plus a note on how the refit differs |
 | `train.py` | Refits the pipeline from EMSCAD and writes `model_card.refit.json` to compare against the card |
+| `boundary.js`, `boundary.json` | The boundary section: the live editor and the published evasion audit it reads |
+| `audit.py`, `audit.js` | Reproduces the audit: rebuilds the held-out split, then attacks it with `engine.js` |
 | `requirements.txt` | What the demo and `train.py` need |
 
 ## Run it

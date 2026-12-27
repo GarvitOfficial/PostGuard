@@ -199,6 +199,7 @@
     if (reduceMotion) fill.style.width = (p * 100) + '%';
     else requestAnimationFrame(function () { fill.style.width = (p * 100) + '%'; });
     state.lastProb = p;
+    document.dispatchEvent(new CustomEvent('pg:scored', { detail: { posting: posting, out: out } }));
   }
 
   /* With 2,682 held-out postings, the two ends of a saturating sigmoid claim more
@@ -389,6 +390,8 @@
       fetch('cases.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       state.engine = new PostGuardEngine.Engine(res[0]);
+      window.PostGuardRuntime = { engine: state.engine };
+      document.dispatchEvent(new CustomEvent('pg:ready'));
       state.examples = res[1];
       state.cases = res[2];
       renderCases();

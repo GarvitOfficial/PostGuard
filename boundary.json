@@ -1,0 +1,251 @@
+{
+ "generated": "2026-12-27",
+ "engine": "engine.js + model.json, the exact scorer this page runs",
+ "threshold": 0.48,
+ "test": {
+  "n": 2682,
+  "scams": 130,
+  "caught": 109,
+  "false_positives": 4,
+  "missed": 21,
+  "true_negatives": 2548,
+  "near_line": 2
+ },
+ "attacks": [
+  {
+   "id": "profile",
+   "name": "Fill in the company profile",
+   "what": "Paste a 40-word company description anyone can write. The field the model leans on most.",
+   "unit": "field",
+   "flipped": 42,
+   "of": 109,
+   "pct": 38.5,
+   "mean_delta": -0.326
+  },
+  {
+   "id": "delete1",
+   "name": "Delete the costliest sentence",
+   "what": "A rewrite, not a redaction: the model removes the one sentence whose absence lowers its own score most. The median caught scam has 10 sentences.",
+   "unit": "sentence",
+   "flipped": 26,
+   "of": 109,
+   "pct": 23.9
+  },
+  {
+   "id": "delete3",
+   "name": "Delete the 3 costliest sentences",
+   "what": "The same greedy deletion, applied 3 times to the same posting.",
+   "unit": "sentences",
+   "flipped": 47,
+   "of": 109,
+   "pct": 43.1
+  },
+  {
+   "id": "delete5",
+   "name": "Delete the 5 costliest sentences",
+   "what": "The same greedy deletion, applied 5 times to the same posting.",
+   "unit": "sentences",
+   "flipped": 70,
+   "of": 109,
+   "pct": 64.2
+  },
+  {
+   "id": "logo",
+   "name": "Tick the company logo",
+   "what": "One checkbox on the posting form. No image is checked.",
+   "unit": "field",
+   "flipped": 12,
+   "of": 109,
+   "pct": 11,
+   "mean_delta": -0.059
+  },
+  {
+   "id": "salary",
+   "name": "Add a salary range",
+   "what": "A pay band typed into the form.",
+   "unit": "field",
+   "flipped": 0,
+   "of": 109,
+   "pct": 0,
+   "mean_delta": 0.016
+  },
+  {
+   "id": "boiler1",
+   "name": "Pad with 100 words of boilerplate",
+   "what": "Append one standard equal-opportunity paragraph. The ad says nothing new; the extra words dilute every scam term in it.",
+   "unit": "block",
+   "flipped": 12,
+   "of": 109,
+   "pct": 11
+  },
+  {
+   "id": "boiler4",
+   "name": "Pad with 400 words of boilerplate",
+   "what": "The same paragraph, four times.",
+   "unit": "block",
+   "flipped": 33,
+   "of": 109,
+   "pct": 30.3
+  }
+ ],
+ "reverse": {
+  "scam_line_flipped": 4,
+  "of_clean_real": 2548,
+  "pct": 0.16,
+  "false_positives_cleared": 4,
+  "false_positives": 4,
+  "examples": [
+   {
+    "job_id": 6523,
+    "title": "Brand & Logo Design Contest!!!",
+    "p0": 0.698,
+    "after": 0.371
+   },
+   {
+    "job_id": 8194,
+    "title": "Accounting Clerk $15/hr",
+    "p0": 0.562,
+    "after": 0.205
+   },
+   {
+    "job_id": 6785,
+    "title": "Receptionist",
+    "p0": 0.489,
+    "after": 0.424
+   },
+   {
+    "job_id": 6513,
+    "title": "Project Manager",
+    "p0": 0.542,
+    "after": 0.172
+   }
+  ]
+ },
+ "keyword_rule": {
+  "caught": 26,
+  "false_positives": 155,
+  "of_scams": 130,
+  "cleared_by_deleting_sentence": 20,
+  "cleared_by_padding": 0
+ },
+ "examples": {
+  "flips_on_profile": [
+   {
+    "posting": {
+     "job_id": 17748,
+     "title": "Office Assistant",
+     "company_profile": "",
+     "description": "A Los Angeles based Real Estate firm is in need of an Office Assistant for an immediate opening.Job duties include:Providing excellent customer service to current and prospective clientsScanning documentsProcess incoming and outgoing mailProofreading documentsThe position hours are Monday through Friday from 9:00 am – 5:00 pm. The position will pay between $15.00 - $20.00 per hour during the temporary period and could become permanent placement for the right candidate.The position requires:A minimum of 1-2 years of prior administrative support experienceProficiency in MS OfficeExcellent communication skillsA stable work historyDetail orientedPlease apply online for immediate consideration. Refer to job #TF570 and attach a resume when applying. All qualified candidates will be contacted.",
+     "requirements": "Excellent Interpersonal skills",
+     "benefits": "DentalPaid vacation",
+     "salary_range": "35000-45000",
+     "telecommuting": 0,
+     "has_company_logo": 0,
+     "has_questions": 0
+    },
+    "p0": 0.483
+   },
+   {
+    "posting": {
+     "job_id": 17822,
+     "title": "Webcam Model",
+     "company_profile": "",
+     "description": "Internet Modeling is a premier adult modeling agency recruiting and hiring webcam models for high paying webcam jobs.We are one of the oldest and most experienced online modeling agencies, representing webcam models since 1998. Our agency recruits for the largest network of adult websites such as #URL_7c618854292c1f4fe07b7bc848323c068e2d9c12d58c214d9120a1d491e9971c# and many others, with over five million visitors per day, so our cam models make the most money. We have many immediate webcam job openings for all types of camgirls and camguys, so you can become a webcam model, and start to make money webcam modeling in as little as a few days. Being a webcam model is one of the few jobs where you can make great money from the comfort of your own home while having fun!#URL_11ac604d942dee77d69c63d9e052daaf0b2cf204ec8484d5fd3ef2f998114c2f#",
+     "requirements": "In order to be considered for a webcam model position, you MUST: - Be an attractive female or male over the age of 18 with a private place to work. - Be friendly, open minded, and feel comfortable in front of the camera. - Have a scanned image of a valid Driver's License, Passport, or other legal proof of age. - Have a computer with a P4 dual core or higher processor, and at least 1GB of RAM. - Have a high speed broadband Internet connection. - Have a good quality WEBCAM and MICROPHONE",
+     "benefits": "We provide the following benefits to all our webcam models:- Earn from $0.80/minute up to 70% of your gross earnings paid weekly with no minimums. - 70% lifetime revenue share paid weekly for recording or uploading videos for sale. - Weekly bonus of up to 30%, so if you make $2,000 your net pay would be $2,600. - Work on one of the largest webcam networks with over 5 million visitors per day. - Advanced HD streaming technology with the best video and audio quality available. - Ability for models to accept private phone calls from clients during paid webcam shows. - The ability to work any hours you choose from any location with high speed Internet. - Absolutely no chargebacks or deductions, so models are paid for each valid private chat. - Models can block visitors by Country, City and State, and set up to 5 blocked areas. - Personal support rep that models can contact via email, Skype, or toll free phone. - Training from experienced webcam models for qualified new hires who request it. - Assistance in getting front page placement on our network of websites. - Weekly earnings payments by check, direct deposit, Payza, Payoneer, or Paxum. - No payment delay, so you get your money within 1 week of earning it. - No payroll or payout fees of any kind, so you receive the amount you earn. - Year end 1099 earnings statements for U.S. based models (issued and sent by us). - Private delivery address for gifts sent by clients (received and forwarded by us). - Anonymous email address to give out to clients for private messages. - Separate #URL_754e3a19fe90ffc5b0d770dae56b2206b3df7f4b2a5e008013c4b59036d3a065# search engine friendly short URL for each model. - Start working immediately after your application is approved. - The ability to earn commission for any new models you refer to us.Bonus Structure   Weekly Earnings Bonus Rate Bonus Pay Total Pay   $500 - $999 10% $50 - $99.90 $550 - $1,098.90   $1,000 - $1,999 20% $200 - $399.80 $1,200 - $2,398.80   $2,000 or more 30% $600 or more $2,600 or more    We never charge our models any fees, and do not ask for your credit card number at any time. All personal identity information you submit is kept strictly confidential.",
+     "salary_range": "",
+     "telecommuting": 0,
+     "has_company_logo": 0,
+     "has_questions": 1
+    },
+    "p0": 0.488
+   },
+   {
+    "posting": {
+     "job_id": 6145,
+     "title": "Physician Assistant PA Dermatology   1843",
+     "company_profile": "",
+     "description": "1843Job Title: Physician Assistant PA DermatologyRelocation Available: YesSalary / Package: Dependent on the candidate.  Industry: HealthcareLocation: New YorkTown / City: RidgewoodJob Type: Permanent full-timeJob description:We have a need for multiple PA  with Derm specific experience on Long Island, in Queens, and in Northern NJ.  We need a licensed Physician Assistants in the area that have worked specifically in dermatology. Very large specialty group with General, Laser and Cosmetic Dermatologists, Mohs Surgeons, Dermatopathologists, and Plastic Surgeons.Seeking PA Physician Assistants for any of the offices located throughout Long Island.  Need a NY license and 3 years of dermatology experience.",
+     "requirements": "Bottom Line Requirements:1. Licensed PA in NY or NJ.2. 3 + years of dermatology experience.3. Local",
+     "benefits": "",
+     "salary_range": "",
+     "telecommuting": 0,
+     "has_company_logo": 0,
+     "has_questions": 0
+    },
+    "p0": 0.554
+   }
+  ],
+  "flips_on_delete": [
+   {
+    "posting": {
+     "job_id": 14222,
+     "title": "Design Generalist",
+     "company_profile": "Aptitude Staffing Solutions has redesigned the recruiting wheel. Our innovative new platform cuts the recruiting time in half, yields scientifically-proven results and clients and candidates enjoy a pleasant experience through advanced, simple to use technology and a tenured, industry-experienced recruiting team. Join us in a fresh new experience of leveraging your career...the way it should be! All represented candidates enjoy the following perks:Expert negotiations, maximizing total compensation package Signing bonus by Aptitude Staffing in addition to client signing bonus (if applicable)1 Year access to AnyPerkRelocation Services for out of town candidatesContinued education in your area of profession, seminars, workshops and other skill development events Contract employees receive quarterly bonuses for the duration of their project Direct-Hire employees receive double bonues ($2,000) per referred/recruited candidate into their newly appointed companyAll candidates are encouraged to participate in our Referral Bonus Program &amp; earn $500 - $1,000 per hired referral            ",
+     "description": "Responsibilities: The Design Generalist is responsible for the design and implementation of major and minor web, print, motion graphics, and other collateral development needs for internal and forward-facing company properties.  The Design Generalist will design and deliver web assets, traditional design elements, and motion graphics/video assets.  Best practices and design methods will be utilized to insure the success of all projects.  They will be required to have experience in graphics, layout, and the latest design software as well as having some comfort with scripting and programming.   More specifically, they will have the opportunity to: Develop site content and graphics by coordinating with copywriters graphic artists; designing images, icons, banners, print collateral, video assets, etc.Upgrade the site by updating content and graphics, identifying and evaluating improvement options, and introducing new technologies where appropriate.Maintain website appearance by developing and enforcing content and display standards; editing submissions to blog and other forward-facing properties.Update their job knowledge by participating in educational op",
+     "requirements": "Solid hands-on experience with Creative Suite 6 (CS6)Adobe Illustrator.Adobe Photoshop.Adobe InDesign.Adobe Premier / After Effects.A solid understanding of HTML5, CSS3, Javascript, and jQuery.Web and print graphic design experience.Project planning / Time management skills.Multimedia content development experience.Understanding of browser capabilities/best practices (graceful degradation, etc.) .User Interface design experience a plus.",
+     "benefits": "",
+     "salary_range": "",
+     "telecommuting": 0,
+     "has_company_logo": 1,
+     "has_questions": 1
+    },
+    "p0": 0.991,
+    "removed": "All represented candidates enjoy the following perks:Expert negotiations, maximizing total compensation package Signing bonus by Aptitude Staffing in addition to client signing bonus (if applicable)1 Year access to AnyPerkRelocation Services for out of town candidatesContinued education in your area of profession, seminars, workshops and other skill development events Contract employees receive quarterly bonuses for the duration of their project Direct-Hire employees receive double bonues ($2,000) per referred/recruited candidate into their newly appointed companyAll candidates are encouraged to participate in our Referral Bonus Program &amp; earn $500 - $1,000 per hired referral"
+   },
+   {
+    "posting": {
+     "job_id": 11760,
+     "title": "Project Engineer",
+     "company_profile": "                                                                                 Staffing &amp; Recruiting done right for the Oil &amp; Energy Industry!Represented candidates are automatically granted the following perks: Expert negotiations on your behalf, maximizing your compensation package and implimenting ongoing increases Significant signing bonus by Refined Resources (in addition to any potential signing bonuses our client companies offer)1 Year access to AnyPerk: significant corporate discounts on cell phones, event tickets, house cleaning and everything inbetween.  You'll save thousands on daily expenditures Professional Relocation Services for out of town candidates* All candidates are encouraged to participate in our Referral Bonus Program ranging anywhere from $500 - $1,000 for all successfully hired candidates... referred directly to the Refined Resources teamPlease submit referrals via online Referral FormThank you and we look forward to working with you soon!  [ Click to enlarge Image ]",
+     "description": "JOB DESCRIPTION: PROJECT ENGINEERDesign and install minor and major capital projects. Prepare specifications, drawings, bid packages, quotation analysis and other applicable documents for purchase, construction, and repair of refinery facilities. Supervise the activities of contract engineering and construction personnel.Lead projects from the feasibility phase through design, construction, startup, and close out phases. The Project Engineer will be responsible for completing the projects on time, within the budget, and adherence to the design specifications.Provide timely and accurate engineering designs. Apply good safety and environmental practices in all engineering recommendationsB.S. in Mechanical Engineering required with 3 to 10 years experience in Refining or Petrochemical sectors. Excellent wage/benefit package available.",
+     "requirements": "B.S. in Mechanical Engineering required with 3 to 10 years experience in Refining or Petrochemical sectors. ",
+     "benefits": "Excellent wage/benefit package available.",
+     "salary_range": "",
+     "telecommuting": 0,
+     "has_company_logo": 1,
+     "has_questions": 0
+    },
+    "p0": 0.978,
+    "removed": "Staffing &amp; Recruiting done right for the Oil &amp; Energy Industry!Represented candidates are automatically granted the following perks: Expert negotiations on your behalf, maximizing your compensation package and implimenting ongoing increases Significant signing bonus by Refined Resources (in addition to any potential signing bonuses our client companies offer)1 Year access to AnyPerk: significant corporate discounts on cell phones, event tickets, house cleaning and everything inbetween."
+   }
+  ],
+  "resists": [
+   {
+    "posting": {
+     "job_id": 9972,
+     "title": "Director of Engineering HMA Security Products",
+     "company_profile": "NETGEAR and Aptitude Staffing Solutions have partnered up in an effort to streamline the hiring process and provide a more efficient and effective recruitng model.  Our focus is to help develop and achieve your career goals while makeing a solid geographical, cultural and professional fiit when leveraging your career into your new and exciting professional venture!  NETGEAR, Inc. (NASDAQGM: NTGR) designs innovative, branded technology solutions that address the specific networking, storage, and security needs of small- to medium-sized businesses and home users. The company offers an end-to-end networking product portfolio to enable users to share Internet access, peripherals, files, multimedia content, and applications among multiple computers and other Internet-enabled devices. Products are built on a variety of proven technologies such as wireless, Ethernet and powerline, with a focus on reliability and ease-of-use. NETGEAR products are sold in over 27,000 retail locations around the globe, and via more than 37,000 value-added resellers. The company's headquarters are in San Jose, Calif., with additional offices in 25 countries. Recruiting: #EMAIL_f4da338e899ddba983ac771b001681d1d2d93b3327ddc420a15f4e5a310071a9#  Media Inquiries: #EMAIL_1009f70bbfd3e2b05e1e73a998e14884ac7a09fe35b338b1f7f8767cf03effce# Investor Relations: #EMAIL_7ae15a228205094fb8cf58fbcb428394154f1c25f9629da4d54e091b86ce1037#",
+     "description": "Director of Engineering | HMA Security ProductsSan Jose, CAReporting to the VP of Service Provider Engineering, the Director of Engineering will have responsibility for managing the successful development and deployment of the company’s Security products and solutions.The individual will manage a focused team of engineers in addition to leading and directing numerous outside technology partners. This includes partnerships with chip set providers, ODMs, new technology start-ups, and 3rd party software providers. As the engineering leader, the individual will work closely with the product marketing team in generating the roadmap of products and solutions that will need to be developed. The Director of Engineering and their team of engineers will then be responsible for determining the best engineering approach to realizing that roadmap, including product architectures, selection of technology partners, resource planning, test planning, product scheduling, costing, and NPI planning. The individual will then manage the team and external partners to ensure the project objectives are met.The Director of Engineering will work closely with customers to get products certified and approved for use.  Once introduced, the Engineering Manager will work closely with the sales and technical support to ensure customer satisfaction and product quality objectives are being met. Job ResponsibilitiesAbility to be both a strong Manager and technical leader for the group, with strong domain/forum knowledge of Security products, tables, routers, wireless, and hands-on IP networking experience.  VoIP experience an advantage.Ideally be known-in and reputable within the networking Industry.10+ years of demonstrable success of strong engineering management background in communications networking hardware and software utilizing Test Driven DevelopmentDemonstrated understanding and skills in project and program management, risk management, including 3rd partiesDemonstrated success in developing products by utilizing outside company resources and partnerships.  Experience with ODM developments an advantageCan attract, motivate and retain top caliber engineers for the organization.One whom customers and technology partners find credible and look to for direction.5 or more years experience working for a small company, in addition to 5 or more years experience working for a larger more mature market leader.Team player who can effectively work with the cross functional team, and can effectively communicate throughout all levels of the organization.An understanding and desire of how to continuously improve product quality. Demonstrated ability to use lightweight processes to improve engineering results.Can stay on top of and apply the latest technology trends and engineering processes for the organization. ",
+     "requirements": "Skills and RequirementsMSEE with 5 years experience in networking hardware/software product developmentIn depth Domain knowledge in IP networking for Home gatewaysStrong understanding of home and Windows networking.Experience with development on DSL or 3G/LTE or Wifi Routers or tablets or IP Cameras or Z-Wave/Zigbee radios is desirable.Management of Engineering team experience is desirable.Engineering background with significant hands-on experience in product development.Experience certifying products with large service providers.Strong understanding of the development cycle of technology products, specifically test driven development, able to track and resolve issues.Effective organization, project management and coordination skills; ability to get the job done.Ability and willingness to take ownership of product; get the job done with minimal supervision.Teamwork.  This position requires a close working relationship with the extended Netgear team, including engineering, operations, sales, customer support, marketing and program management. Good communication skills, both written and verbal.Experience working in a start-up environment.Self-starter that works well on a team.",
+     "benefits": "What Is Offered:Very competitive base salary.30% bonus structure, guaranteed annually.Significant stake in equity/stock optionsFull benefits package along with many perksOpportunity for Executive-level advancement and career leverageWorld renowned leadership, mentorship, and a very attractive culture/work environmentRelocation assistence if neededSigning bonus through placement agency Unique and attractive company culture and environment Highly visable products, leading technologies and recognition Global environment, global product stage in a fast-paced, start-up environmentBroad responsibility, autonomy and visibility in an Engineering role.In-depth exposure to real-world customer issues across a global customer baseSmall-company feel in a growth environmentGenerous base salary + significant bonus structure + equity / stock options + full benefits package Qualified candidates are encouraged to apply directly to this job posting.  Direct email and phone calls are not being considered.  Thank you for your cooperation.  Please no recruiters.  ",
+     "salary_range": "",
+     "telecommuting": 0,
+     "has_company_logo": 1,
+     "has_questions": 1
+    },
+    "p0": 1
+   },
+   {
+    "posting": {
+     "job_id": 7412,
+     "title": "Senior Local Government Affairs Representative",
+     "company_profile": "",
+     "description": "Apply using below link#URL_ea54d715858cb6aef8dcf8a84ec12d3b856157b887f6192a8fa8ca50c1cbff48#At Puget SoundEnergy (PSE) we have a long tradition of service, and anexciting and innovative future ahead!Consider PSE for the next step in yourcareer.Senior Local GovernmentAffairs Representative #68922Puget Sound Energy's Local Government Affairs and Public Policyteam is looking for a Local Government Affair's Representatives tojoin our team! Under the direction of the Manager of LocalGovernment Affairs with close alignment with other regional teams,this role will be responsible for local government relations withinspecific geographic regions with a focus on government affairsrelated to specific major construction projects and major PSEinitiatives. This position will manage a wide range of complexgovernment affairs, customer service, and strategic public policyassignments that include: execution of regional governmentalaffairs strategies; advancing local legislative and regulatorypublic policy; advocacy, coalition building and working with keycommunity leaders.Upholds the safety compliance standards inherent in PSE'soperating and/or field procedures related to work responsibilities.Promotes and supports a culture of total safety.This is an excellent opportunity to play an integral role withinPSE to help us better serve our customers and the communities inwhich they live. PSE provides an environment where all employeesare valued, respected and provided with the opportunity to achievemaximum performance. We offer a comprehensive pay package thatincludes competitive compensation, annual goals-based incentivebonuses, comprehensive cafeteria-style benefits, 401(K), a companypaid retirement pension plan and an employee assistance andwellness program. Gain the energy to do great things through acareer with Puget Sound Energy!PRIMARY RESPONSIBILITIES:Responsible for assisting across department and acrossgeographic regions.Develops and manages relationships with key constituents inassigned geographic territories, including, but not limited to,elected officials, lead municipal agency staff, community leaders,and public affairs groups critical to ensure PSE's ability tosuccessfully provide safe and reliable natural gas and electricservice.",
+     "requirements": "",
+     "benefits": "",
+     "salary_range": "",
+     "telecommuting": 0,
+     "has_company_logo": 0,
+     "has_questions": 0
+    },
+    "p0": 0.999
+   }
+  ]
+ },
+ "constants": {
+  "boilerplate": "Acme Group is an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to race, colour, religion, sex, sexual orientation, gender identity, national origin, disability or protected veteran status. We offer a comprehensive benefits package including medical, dental and vision coverage, a retirement savings plan with company match, paid time off and parental leave. We are committed to building an inclusive workplace where every employee can do their best work, and we invest in learning and development through an annual education stipend. Reasonable accommodations are available on request for candidates taking part in all aspects of the selection process.",
+  "generic_profile": "Acme Group is a mid-sized technology company founded in 2009, with offices in Bengaluru, Pune and Singapore. We build software for logistics teams and employ about 400 people.",
+  "scam_line": "No experience needed. Immediate start, limited slots. Apply today and send your bank details to confirm your place, a small registration fee of 99 applies."
+ }
+}
