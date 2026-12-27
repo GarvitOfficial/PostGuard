@@ -95,21 +95,34 @@ on real false positives and false negatives, and the limitations section.
 - Notebook: [kaggle.com/code/garvitofficial/catching-fraudulent-job-postings](https://www.kaggle.com/code/garvitofficial/catching-fraudulent-job-postings)
 - Data: [EMSCAD, Real / Fake Job Posting Prediction](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction), 17,880 postings, 866 labelled fraudulent
 
-## Run the demo locally
-
-The demo is a FastAPI service with one hand-written HTML page. The notebook saves the fitted
-pipeline as a single joblib artifact together with its threshold and column contract, and the app
-loads that artifact directly, so run the notebook first.
+## Run it locally
 
 ```bash
-pip install fastapi uvicorn scikit-learn joblib
-uvicorn app:app --port 8000
-# open http://localhost:8000
+pip install -r requirements.txt
+uvicorn app:app --port 8000        # then open http://localhost:8000
 ```
 
-There is no hosted version of the app itself. The model is a Python service, not a browser app, and
-a page that pretended otherwise would be a fake demo. The project page linked at the top shows the
-demo as it ran, the full results table and the limits.
+`scam_detector.joblib` (11.9 MB) is the fitted pipeline, committed here with its threshold and
+column contract, so the server starts without training anything. Paste a posting or press one of
+the three one-click examples (real held-out postings), press Analyze, and the page returns the scam
+probability, the risk band, the threshold bar and the signed terms behind the score. The small
+block under the terms adds them up with the intercept to the raw decision score the probability is
+calibrated from, so the numbers on screen reconcile instead of being asserted.
+
+To rebuild the model from scratch instead:
+
+```bash
+python train.py                  # downloads EMSCAD (50 MB), refits, ~1 minute on one core
+python train.py --compare        # also trains M1, M2 and M4 from the table (needs lightgbm)
+```
+
+`train.py` prints the held-out table and exits non-zero if any published number moves, so a drifted
+rebuild is loud rather than silent. It writes `scam_detector.joblib`, `model_card.json` and the
+demo's `examples.json`.
+
+API: `POST /analyze` with `{"title", "body", ...structured fields}` returns
+`{"probability", "threshold", "flag", "words", "explain"}`. `GET /health` returns the threshold and
+the model name.
 
 ## Tech stack
 
