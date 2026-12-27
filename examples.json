@@ -1,0 +1,59 @@
+[
+  {
+    "key": "fake",
+    "label": "Labelled fraudulent in the dataset",
+    "title": "Remote Admin Clerk",
+    "body": "We are seeking individuals to be connected with companies who are hiring employees directly to work from their homes. You will find both full-time and part-time opportunities in a variety of career fields including but not limited to: data entry, customer support, billing, typing, and administrative.These positions guarantee wages ranging from $12 per hour up to six figure salary. This includes bonuses, benefits, and flexibility over your work schedule.Legitimate work from home jobs are going to require that you have skills relevant to the position you\u2019re applying for. Training is provided based on the position. Home Office SuppliesComputer with internet accessQuiet work area away from distractionsMust be able to work independently and get the job done with little guidance.",
+    "meta": {
+      "telecommuting": 1,
+      "has_company_logo": 0,
+      "has_questions": 0,
+      "has_salary": 0,
+      "has_company_profile": 0,
+      "employment_type": "missing",
+      "required_experience": "Entry level",
+      "required_education": "Some High School Coursework",
+      "n_words": 122,
+      "n_missing_fields": 3
+    },
+    "p": 0.9964
+  },
+  {
+    "key": "real",
+    "label": "Labelled legitimate in the dataset",
+    "title": "Leicester Fragrance and Beauty Promotional Staff",
+    "body": "Established on the principles that full time education is not for everyone Spectrum Learning is made up of a team of passionate consultants with the drive for putting people who wish to grow themselves through education whilst working into long term and relevant job roles.We also are official re-sellers for The Institute of Recruiters/ Study Course professional courses in HR Practice, In-House Recruitment and Agency RecruitmentIt is our mission to help anyone wishing to pursue an apprenticeship onto the right qualification and into the right job.We work closely with both the candidate and the employer to ensure when the learner is enrolled they are at the start of a long and successful career.We have great relationships with a number of national training providers to ensure we can cover any apprenticeship available. We are currently recruiting for an exciting Sales &amp; Customer Service role. We are looking for someone with a passion for sales, beauty and fragrance who is enthusiastic and driven.The ideal candidates will have the ability to demonstrate a fresh approach to sales and be able to work in a fast paced and versatile environment.If you are looking to build your career in Beauty, Promotional work, Sales and Customer Service apply now.The role would suit anyone with the following experience:* Great communication skills* Positive attitude* Be able to hit targets and achieve goals* Be able to work in a customer facing role* The ability to build and maintain strong relationships with clients and customers* Beauty training or make up artisty* Fragrance or cosmetic counter experienceFull product training will be available to all successful candidates. Experience in fragrance and sales. Bonuses are available.",
+    "meta": {
+      "telecommuting": 0,
+      "has_company_logo": 1,
+      "has_questions": 1,
+      "has_salary": 0,
+      "has_company_profile": 1,
+      "employment_type": "Temporary",
+      "required_experience": "Associate",
+      "required_education": "Unspecified",
+      "n_words": 279,
+      "n_missing_fields": 0
+    },
+    "p": 0.0
+  },
+  {
+    "key": "borderline",
+    "label": "Labelled legitimate in the dataset - the model flags it anyway (one of its 6 false positives)",
+    "title": "Project Manager",
+    "body": "Yes, this is a commission job in which you have to travel for but with high risk comes high reward which is why we pay our sales team so well.Here are the facts:We help homeowners out after their property has been damaged by hail storms,The insurance company pays for 90% of the bill,Average commission per sale is $1,500,Average reps sell one job per week and top performers sell 5+,Top reps earn 6 Figures in 6-8 months, average reps earn $2k a week once their pipeline gets goingThere are always customers that need our help so job security isn\u2019t an issueThis is not a get rich quick scheme but a true opportunity for a sales professional that is free to travel for work. If you do not have experience in this industry then PERFECT. We would rather take a motivated new hire and teach them our system, which is proven to work, rather than we don\u2019t correct any industry learned bad habits.This position is perfect for avid cold call prospectors who are organized and are loved by their customers. Referrals are HUGE in this business so the better you treat the customer the more sales you will get.DO NOT respond to this ad if you are unable/unwilling to make 30-50 cold calls per day, travel or temporarily re-locate to wherever the best opportunity is or are not self motivated to be on top of the sales leader board.",
+    "meta": {
+      "telecommuting": 0,
+      "has_company_logo": 0,
+      "has_questions": 0,
+      "has_salary": 0,
+      "has_company_profile": 0,
+      "employment_type": "Contract",
+      "required_experience": "Not Applicable",
+      "required_education": "missing",
+      "n_words": 239,
+      "n_missing_fields": 4
+    },
+    "p": 0.4832
+  }
+]
