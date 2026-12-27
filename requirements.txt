@@ -1,9 +1,11 @@
 # PostGuard demo and training
+# scikit-learn is pinned: the committed scam_detector.joblib was pickled by 1.6.1, and
+# 1.7.x cannot unpickle it (AttributeError on _RemainderColsList at import).
+scikit-learn==1.6.1
 fastapi>=0.110
 uvicorn[standard]>=0.27
 pandas>=2.0
 numpy>=1.24
-scikit-learn>=1.3,<2
 joblib>=1.3
 
 # only needed for `python train.py --compare` (models M1, M2 and M4 in the write-up)
