@@ -243,7 +243,7 @@
     lab.innerHTML =
       '<div class="lab-head">' +
         '<div><span class="lab-eyebrow">The boundary</span>' +
-        '<h3>What would it take to move this verdict?</h3></div>' +
+        '<h2>What would it take to move this verdict?</h2></div>' +
         '<p class="lab-sub">' + (p0 >= thr()
           ? 'This posting is flagged at ' + pct(p0) + '. ' + (flip.edits ? 'Deleting ' + flip.edits + ' sentence' + (flip.edits > 1 ? 's' : '') + ' takes it under the line.' : 'No single sentence deletion clears it; the text carries the scam throughout.')
           : 'This posting is not flagged at ' + pct(p0) + '. The edits below show what would push it over.') +
