@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PostGuard — paste a job ad, see the scam</title>
+<meta name="description" content="PostGuard scores a job posting for fraud risk in your browser and shows the words and missing details that moved the score. Calibrated LinearSVC over TF-IDF, held-out PR-AUC 0.954." />
+<meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.6 8.4-8 10-4.4-1.6-8-5-8-10V9z' fill='none' stroke='%23e8542a' stroke-width='2'/%3E%3Ccircle cx='13.5' cy='14' r='1.6' fill='%23f2ede4'/%3E%3Ccircle cx='18.5' cy='14' r='1.6' fill='%23f2ede4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="PostGuard home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 44" role="img"><path d="M20 2l16 6v13c0 10-6.8 17.4-16 21C10.8 38.4 4 31 4 21V8z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="19" r="2" fill="currentColor"/><circle cx="25" cy="19" r="2" fill="currentColor"/><path d="M14 27c3.6 2.6 8.4 2.6 12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-name">PostGuard</span>
+  </a>
+  <nav class="nav">
+    <a href="#screen">The screen</a>
+    <a href="#measure">Measure</a>
+    <a href="#fails">Failures</a>
+    <a href="#run">Run it</a>
+  </nav>
+  <div class="runstate" id="runstate" title="Where the model runs">
+    <span class="runstate-dot" aria-hidden="true"></span><span id="runstate-text">loading model</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ML Build Challenge 4 &middot; job-ad fraud detection &middot; EMSCAD</p>
+      <h1>Paste the ad.<br />See the con.</h1>
+      <p class="lede">PostGuard scores a job posting for fraud risk, right here in your browser, and shows the exact words and missing details that moved the score. The model is a measured classifier, not a magic detector, and the numbers below are the ones it actually earned.</p>
+      <ul class="figures" aria-label="Held-out results">
+        <li><span class="fig">0.954</span><span class="figlab">PR-AUC, held-out</span></li>
+        <li><span class="fig">108<span class="figsub">/130</span></span><span class="figlab">scams caught</span></li>
+        <li><span class="fig">6</span><span class="figlab">real ads flagged</span></li>
+        <li><span class="fig">4.8<span class="figsub">%</span></span><span class="figlab">scam base rate</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="screen" id="screen">
+    <div class="wrap">
+      <div class="desk">
+        <div class="desk-bar">
+          <div class="desk-title"><span class="pulse" aria-hidden="true"></span>Screen a posting</div>
+          <div class="desk-meta">
+            <span>M3 &middot; calibrated LinearSVC</span>
+            <span class="sep">/</span>
+            <span>threshold <b>0.480</b></span>
+            <span class="sep">/</span>
+            <span id="desk-engine">loading&hellip;</span>
+          </div>
+        </div>
+
+        <div class="desk-grid">
+          <form class="pad" id="pad" autocomplete="off">
+            <label class="lbl" for="title">Job title</label>
+            <input class="field" id="title" name="title" type="text" placeholder="Data Entry Clerk" />
+
+            <div class="lbl-row">
+              <label class="lbl" for="description">The ad itself</label>
+              <span class="hint" id="charcount">0 characters</span>
+            </div>
+            <textarea class="field area" id="description" name="description" rows="9" placeholder="Paste the posting here: the body, the requirements, the pay line, all of it. More of the ad means a more honest score."></textarea>
+
+            <details class="more">
+              <summary>Add the parts the ad came with <span class="chev" aria-hidden="true"></span></summary>
+              <div class="more-body">
+                <label class="lbl" for="company_profile">Company profile</label>
+                <textarea class="field area sm" id="company_profile" rows="3" placeholder="The employer's own description, if the ad carries one"></textarea>
+                <label class="lbl" for="requirements">Requirements</label>
+                <textarea class="field area sm" id="requirements" rows="2"></textarea>
+                <label class="lbl" for="benefits">Benefits</label>
+                <textarea class="field area sm" id="benefits" rows="2"></textarea>
+                <label class="lbl" for="salary_range">Salary range</label>
+                <input class="field" id="salary_range" type="text" placeholder="e.g. 40-55k" />
+              </div>
+            </details>
+
+            <div class="togs" role="group" aria-label="Details the ad carries">
+              <button type="button" class="tog" data-flag="has_company_logo" aria-pressed="false"><span class="tog-dot" aria-hidden="true"></span>Company logo</button>
+              <button type="button" class="tog" data-flag="has_questions" aria-pressed="false"><span class="tog-dot" aria-hidden="true"></span>Screening questions</button>
+              <button type="button" class="tog" data-flag="telecommuting" aria-pressed="false"><span class="tog-dot" aria-hidden="true"></span>Telecommuting</button>
+            </div>
+
+            <div class="pad-actions">
+              <button class="btn" id="analyze" type="submit">
+                <span class="btn-label">Analyze</span>
+                <span class="btn-key" aria-hidden="true">&#8984;&#9166;</span>
+              </button>
+              <div class="samples">
+                <span class="samples-lbl">or load</span>
+                <button type="button" class="linkish" data-sample="scam">a scam</button>
+                <button type="button" class="linkish" data-sample="real">a real ad</button>
+                <button type="button" class="linkish muted" id="clear">clear</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="result" id="result" aria-live="polite">
+            <div class="empty" id="empty">
+              <div class="mascot-wrap" id="mascot-empty"></div>
+              <p class="empty-title">Nothing scored yet.</p>
+              <p class="empty-sub">Load an example or paste an ad, then press Analyze. The model loads once, then everything happens in this tab.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-foot">
+          <span>The artifact is the fitted pipeline exported to JSON and run by plain JavaScript on this page. No request leaves your browser.</span>
+          <a href="#run">How to run it yourself</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair" id="pair">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Two real ads, one model apart</h2>
+        <p>Both of these are postings from the held-out test split, scored by the model above the moment this section loads. One is labelled fraudulent in EMSCAD, the other is not.</p>
+      </div>
+      <div class="pair-grid">
+        <article class="card" data-example="real">
+          <div class="card-top">
+            <span class="tag tag-real">labelled real</span>
+            <span class="card-score" data-slot="score">&mdash;</span>
+          </div>
+          <h3 data-slot="title">&nbsp;</h3>
+          <p class="card-quote" data-slot="quote"></p>
+          <div class="card-why" data-slot="why"></div>
+        </article>
+        <article class="card" data-example="scam">
+          <div class="card-top">
+            <span class="tag tag-scam">labelled scam</span>
+            <span class="card-score" data-slot="score">&mdash;</span>
+          </div>
+          <h3 data-slot="title">&nbsp;</h3>
+          <p class="card-quote" data-slot="quote"></p>
+          <div class="card-why" data-slot="why"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="measure" id="measure">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it was measured</h2>
+        <p>At a 4.8% base rate, accuracy is a trap: a model that always answers &ldquo;legitimate&rdquo; is 95.2% accurate and catches nothing. So PostGuard is reported on PR-AUC and a confusion matrix, against two baselines a person would actually write.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model (test set, 2,682 postings, 130 fraudulent)</th>
+              <th>Thr</th><th>Prec</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Baseline A: majority class (always &ldquo;real&rdquo;)</td><td>&ndash;</td><td>0.000</td><td>0.000</td><td>0.000</td><td>0.500</td><td>0.048</td><td>0</td><td>0</td><td>130</td><td>2552</td></tr>
+            <tr><td>Baseline B: keyword rule (27 scam phrases)</td><td>&ndash;</td><td>0.144</td><td>0.200</td><td>0.167</td><td>0.570</td><td>0.068</td><td>26</td><td>155</td><td>104</td><td>2397</td></tr>
+            <tr><td>M1: TF-IDF word(1,2) + logistic regression</td><td>0.482</td><td>0.905</td><td>0.877</td><td>0.891</td><td>0.992</td><td>0.939</td><td>114</td><td>12</td><td>16</td><td>2540</td></tr>
+            <tr><td>M2: TF-IDF word + char + meta + logistic regression</td><td>0.706</td><td>0.915</td><td>0.831</td><td>0.871</td><td>0.994</td><td>0.946</td><td>108</td><td>10</td><td>22</td><td>2542</td></tr>
+            <tr class="best"><td>M3: TF-IDF word + char + meta + LinearSVC (calibrated)</td><td>0.480</td><td>0.947</td><td>0.831</td><td>0.885</td><td>0.994</td><td>0.954</td><td>108</td><td>6</td><td>22</td><td>2546</td></tr>
+            <tr><td>M4: TF-IDF word + meta + chi2 top-5k + LightGBM</td><td>0.776</td><td>0.953</td><td>0.777</td><td>0.856</td><td>0.991</td><td>0.927</td><td>101</td><td>5</td><td>29</td><td>2547</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong style="color:var(--cream);font-weight:500">The bold row is the model this page runs.</strong> It carries the highest PR-AUC in the table (0.954), which is the metric that matters at a 4.8% base rate. M1 posts the best F1 (0.891) at its own threshold and M4 the best precision (0.953) while catching 7 fewer scams, so the bold row is a choice about PR-AUC and recall at high precision, not a claim to win every column.</p>
+      <p class="note">This table is the notebook&rsquo;s own saved held-out output (<code>metrics_test.csv</code>), not a re-run for this page.</p>
+      <p class="note">Stratified 70/15/15 split, seed 42. Hyper-parameters and the threshold were chosen on validation PR-AUC only; the test split was scored once. LightGBM losing to a linear model is a real result here: the signal in this dataset is mostly lexical.</p>
+      <div class="prose two">
+        <div>
+          <h3>What the model reads</h3>
+          <p>Two views of the text: TF-IDF over word 1&ndash;2 grams and over character 3&ndash;4 grams inside word boundaries, so obfuscated spellings like <code>w0rk fr0m h0me</code> still land on the same signal. Nine structured signals sit beside them: telecommuting, company logo, screening questions, salary disclosed, company profile, requirements, benefits, posting length, and how many of the five sections are filled.</p>
+          <p>Those features feed a class-balanced LinearSVC. A sigmoid fitted on the validation split turns its margin into the probability you see, which is why the bar and the number agree.</p>
+        </div>
+        <div>
+          <h3>Why the evidence is real</h3>
+          <p>Every line in the evidence panel is a feature&rsquo;s TF-IDF weight multiplied by its own fitted coefficient, signed. Add them, add the intercept, and you get the margin; the margin goes through the sigmoid to the probability. Nothing is generated after the fact by a second model, and nothing is hidden: negative contributions are shown too.</p>
+          <p>The artifact on this page is that same pipeline refit and exported, and it reproduces the recorded run&rsquo;s held-out confusion matrix to within a single posting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fails" id="fails">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Where it fails</h2>
+        <p>The recorded run flagged 6 of 2,552 real postings and missed 22 of 130 scams. Both kinds of error are below, scored live by the model on this page, with their ground truth on the label.</p>
+      </div>
+      <div class="pair-grid">
+        <article class="card" data-example="false_positive">
+          <div class="card-top">
+            <span class="tag tag-real">ground truth: real</span>
+            <span class="card-score" data-slot="score">&mdash;</span>
+          </div>
+          <h3 data-slot="title">&nbsp;</h3>
+          <p class="card-quote" data-slot="quote"></p>
+          <div class="card-why" data-slot="why"></div>
+          <p class="card-foot"><strong style="color:var(--cream);font-weight:500">Ground truth: legitimate.</strong> The model flags it anyway, so it is one of the false positives in the table above. A commission-only sales ad written in hard-sell prose, with no company profile and no logo, which is what carries it over the line.</p>
+        </article>
+        <article class="card" data-example="false_negative">
+          <div class="card-top">
+            <span class="tag tag-scam">ground truth: scam</span>
+            <span class="card-score" data-slot="score">&mdash;</span>
+          </div>
+          <h3 data-slot="title">&nbsp;</h3>
+          <p class="card-quote" data-slot="quote"></p>
+          <div class="card-why" data-slot="why"></div>
+          <p class="card-foot"><strong style="color:var(--cream);font-weight:500">Ground truth: fraudulent.</strong> The model clears it, so it is one of the false negatives in the table above. Clean corporate prose, so the text carries no signal: this is the failure mode a scammer who reads the model would aim for.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="limits" id="limits">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What it cannot do</h2>
+        <p>The limits are part of the result, not a footnote.</p>
+      </div>
+      <ul class="limits-list">
+        <li>
+          <h3>Templates leak across the split</h3>
+          <p>Scam campaigns reuse wording, and EMSCAD holds postings from the same campaign. A stratified split therefore flatters the score for a genuinely new campaign. Grouping the split by company or template would give a harsher, truer number.</p>
+        </li>
+        <li>
+          <h3>It leans on the employer fields</h3>
+          <p>Missing company profile and logo dominate the signal: 67.8% of fraudulent ads have no profile against 16.0% of legitimate ones, and among the 14,572 ads that do carry a profile the fraud rate falls to 1.9%. That is a real pattern in this corpus and a field a scammer can fill in. The coefficients are fitted on a corpus where these sections co-occur, so an individual signal can read against intuition - a benefits section can push a score up - while the model as a whole does not.</p>
+        </li>
+        <li>
+          <h3>Salary is the reverse of the folk wisdom</h3>
+          <p>74.2% of fraudulent ads omit the salary range against 84.5% of legitimate ones. On this dataset, &ldquo;no salary shown&rdquo; is not evidence of a scam, and the model does not treat it as one.</p>
+        </li>
+        <li>
+          <h3>It is 2012&ndash;2014 Workable ads</h3>
+          <p>59.6% of the corpus is US, and 84.3% of all frauds are US-located. India has four fraudulent ads in total. Nothing here is validated on Indian or European postings, or on any language but English.</p>
+        </li>
+        <li>
+          <h3>It reads text, not intent</h3>
+          <p>A careful scam written in clean prose scores low. The structured signals are the defence, and they are the fields a scammer can fake.</p>
+        </li>
+        <li>
+          <h3>The threshold is a policy choice</h3>
+          <p>0.480 is where validation PR-AUC peaked. An inbox that cannot afford false positives should move it up and accept fewer catches.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="run" id="run">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Run it</h2>
+        <p>Three ways in, in increasing order of effort. All three run the same fitted pipeline.</p>
+      </div>
+      <div class="run-grid">
+        <article class="panel">
+          <span class="panel-n">01</span>
+          <h3>This page</h3>
+          <p>The browser artifact: <code>model.json</code>, a 2.5&nbsp;MB export of the fitted TF-IDF matrices, coefficients and calibrator, scored by <code>engine.js</code> in this tab. Same arithmetic, no server.</p>
+          <p class="fine">Source: <a href="https://github.com/GarvitOfficial/PostGuard">github.com/GarvitOfficial/PostGuard</a></p>
+        </article>
+        <article class="panel">
+          <span class="panel-n">02</span>
+          <h3>The local service</h3>
+          <p>A FastAPI app that loads the same <code>model.json</code> and scores over HTTP, with the identical tokenisers.</p>
+<pre>pip install -r requirements.txt
+uvicorn app:app --port 8000
+# open http://localhost:8000</pre>
+        </article>
+        <article class="panel">
+          <span class="panel-n">03</span>
+          <h3>From the data up</h3>
+          <p><code>train.py</code> rebuilds the split, both baselines, all four models and the export. The recorded run, with curves and error analysis, is the Kaggle notebook.</p>
+          <p class="fine">
+            <a href="https://www.kaggle.com/code/garvitofficial/catching-fraudulent-job-postings">Kaggle notebook</a><br />
+            <a href="https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction">EMSCAD dataset</a>
+          </p>
+        </article>
+      </div>
+      <p class="note">Threshold and feature contract: <code>model.json</code> carries the nine structured feature names, their means and scales, the 0.480 threshold and the two calibration constants. <code>app.py</code> reads nothing else, so the service and the page cannot drift apart.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Garvit Bhardwaj &middot; Sonali Duvesh</span>
+    <span>ML Build Challenge 4 &middot; December 2026 &middot; <a href="https://github.com/GarvitOfficial/PostGuard/blob/main/LICENSE">MIT</a></span>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
