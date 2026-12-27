@@ -275,7 +275,98 @@
     $$('[data-example]').forEach(fillCard);
   }
 
+
+  /* ---------------- four case studies, scored live ---------------- */
+
+  function casePosting(c) {
+    var f = c.fields || {};
+    var s = c.structured || {};
+    return {
+      title: f.title || c.title || '',
+      description: f.description || '',
+      requirements: f.requirements || '',
+      benefits: f.benefits || '',
+      company_profile: f.company_profile || '',
+      salary_range: s.salary_disclosed ? 'disclosed' : '',
+      has_company_logo: s.has_company_logo ? 1 : 0,
+      has_questions: s.has_questions ? 1 : 0,
+      telecommuting: s.telecommuting ? 1 : 0
+    };
+  }
+
+  function bodyOf(c) {
+    var f = c.fields || {};
+    return [f.description, f.requirements, f.benefits].filter(Boolean).join('\n');
+  }
+
+  function findRanges(text, terms) {
+    var ranges = [];
+    var low = text.toLowerCase();
+    terms.forEach(function (t) {
+      var needle = String(t.term).toLowerCase();
+      if (!needle) return;
+      var from = 0;
+      while (true) {
+        var i = low.indexOf(needle, from);
+        if (i < 0) return;
+        var before = i === 0 ? ' ' : text[i - 1];
+        var after = text[i + needle.length] || ' ';
+        var wordEdge = !/[\w]/.test(before) && !/[\w]/.test(after);
+        var clash = ranges.some(function (r) { return i < r.end && i + needle.length > r.start; });
+        if (wordEdge && !clash) { ranges.push({ start: i, end: i + needle.length, neg: t.contribution < 0 }); return; }
+        from = i + 1;
+      }
+    });
+    return ranges.sort(function (x, y) { return x.start - y.start; });
+  }
+
+  function highlight(text, ranges) {
+    var out = '', at = 0;
+    ranges.forEach(function (r) {
+      out += esc(text.slice(at, r.start));
+      out += '<mark' + (r.neg ? ' class="neg"' : '') + '>' + esc(text.slice(r.start, r.end)) + '</mark>';
+      at = r.end;
+    });
+    return out + esc(text.slice(at));
+  }
+
+  function renderCases() {
+    var grid = $('#case-grid');
+    if (!grid || !state.cases || !state.cases.cases) return;
+    grid.innerHTML = state.cases.cases.map(function (c) {
+      var out = state.engine.explain(casePosting(c));
+      var p = out.probability;
+      var truthScam = c.ground_truth_label === 1;
+      var correct = out.flagged === truthScam;
+      var body = bodyOf(c);
+      var pos = out.contributions.filter(function (x) { return x.kind === 'word' && x.contribution > 0; }).slice(0, 4);
+      var neg = out.contributions.filter(function (x) { return x.kind === 'word' && x.contribution < 0; }).slice(0, 2);
+      var marked = highlight(body, findRanges(body, pos.concat(neg)));
+      var chips = [];
+      var s = c.structured || {};
+      chips.push(s.has_company_logo ? 'logo' : 'no logo');
+      chips.push(s.company_profile_present ? 'company profile' : 'no company profile');
+      chips.push(s.salary_disclosed ? 'salary shown' : 'no salary');
+      chips.push(s.has_questions ? 'screening questions' : 'no screening questions');
+      var sigma = out.margin - out.intercept;
+      return '<article class="case">' +
+        '<div class="case-top"><span class="tag ' + (truthScam ? 'tag-scam' : 'tag-real') + '">ground truth: ' + (truthScam ? 'scam' : 'real') + '</span>' +
+        '<span class="case-verdict ' + (correct ? 'ok' : 'miss') + '">' + (correct ? 'model got it right' : 'model got it wrong') + '</span></div>' +
+        '<h3>' + esc(c.title) + '</h3>' +
+        '<div class="case-score"><b>' + pct(p) + '</b><span>' + (out.flagged ? 'flagged' : 'not flagged') + '</span></div>' +
+        '<p class="case-text">' + marked + '</p>' +
+        '<div class="case-ledger">intercept ' + out.intercept.toFixed(3) +
+          ' &middot; &Sigma; ' + (sigma >= 0 ? '+' : '\u2212') + Math.abs(sigma).toFixed(3) +
+          ' &middot; residual 0.000 &middot; margin <b>' + out.margin.toFixed(3) + '</b>' +
+          ' &middot; logit <b>' + out.logit.toFixed(3) + '</b> &middot; <b>' + pct(p) + '</b></div>' +
+        '<p class="case-cap">' + esc(c.caption) + '</p>' +
+        '<div class="case-chips">' + chips.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
   /* ---------------- boot ---------------- */
+
 
   function setRunstate(text, cls) {
     $('#runstate-text').textContent = text;
@@ -291,10 +382,13 @@
 
     Promise.all([
       fetch('model.json').then(function (r) { if (!r.ok) throw new Error('model.json ' + r.status); return r.json(); }),
-      fetch('examples.json').then(function (r) { if (!r.ok) throw new Error('examples.json ' + r.status); return r.json(); })
+      fetch('examples.json').then(function (r) { if (!r.ok) throw new Error('examples.json ' + r.status); return r.json(); }),
+      fetch('cases.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       state.engine = new PostGuardEngine.Engine(res[0]);
       state.examples = res[1];
+      state.cases = res[2];
+      renderCases();
       setRunstate('model ready \u00b7 in-browser', 'is-ready');
       $('#desk-engine').textContent = 'ready \u00b7 in your browser';
       scoreCards();
