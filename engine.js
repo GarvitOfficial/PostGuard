@@ -1,7 +1,9 @@
 /* PostGuard inference engine.
    Runs the exported linear pipeline (word 1-2 gram TF-IDF, char_wb 3-4 gram TF-IDF,
    structured signals) and its Platt calibration. No network, no dependencies.
-   The same arithmetic runs in app.py; see README. */
+   This is a reduced export: the browser runs one sigmoid over the averaged margin,
+   while the Python path in the repo runs the full fitted pipeline, so scores near
+   the decision line can differ between the two. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.PostGuardEngine = factory();
