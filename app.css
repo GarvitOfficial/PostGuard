@@ -458,13 +458,14 @@ section[id],main[id]{scroll-margin-top:74px}
 /* ---------- boundary: the published audit ---------- */
 .boundary{padding:72px 0 8px;border-top:1px solid var(--line-soft)}
 .audit{display:grid;gap:18px}
-.audit-table td:first-child{min-width:320px;vertical-align:top}
+.audit-table{min-width:0}
+.audit-table th:first-child,.audit-table td:first-child{min-width:0;max-width:52ch;vertical-align:top}
 .audit-table th.num,.audit-table td.num{text-align:right;white-space:nowrap}
 .audit-table .bar-head{width:180px}
 .audit-what{display:block;font-size:11.5px;line-height:1.5;color:var(--dim);margin-top:5px;max-width:52ch}
 .audit-flip{font-family:var(--mono);font-size:16px;color:var(--accent-soft)}
 .audit-of{font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:2px}
-.bar-cell{width:180px}
+.bar-cell{width:150px;padding-right:24px}
 .bar-track{display:block;height:7px;border-radius:999px;background:#232327;overflow:hidden}
 .bar-track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-soft));border-radius:999px;transition:width .7s var(--ease)}
 .audit-err{color:var(--warn);font-size:13px}
@@ -489,7 +490,8 @@ section[id],main[id]{scroll-margin-top:74px}
 .demo h3{font-family:var(--display);font-size:16px;line-height:1.25}
 .demo-quote{font-size:12.5px;color:var(--grey);line-height:1.55;border-left:2px solid var(--line);padding-left:10px}
 .demo-cap{font-size:12px;color:var(--dim);line-height:1.5}
-.demo-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.demo-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.demo-btns .mini{width:100%;text-align:center;padding:7px 8px}
 .mini{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--cream);background:#1c1c20;border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .mini:hover{border-color:var(--accent);color:#fff}
 .mini.ghost{color:var(--dim);background:transparent}
