@@ -95,8 +95,8 @@
             </div>
 
             <div class="pad-actions">
-              <button class="btn" id="analyze" type="submit">
-                <span class="btn-label">Analyze</span>
+              <button class="btn" id="analyze" type="submit" disabled>
+                <span class="btn-label">Loading model…</span>
                 <span class="btn-key" aria-hidden="true">&#8984;&#9166;</span>
               </button>
               <div class="samples">
@@ -172,7 +172,7 @@
         <h2>How it was measured</h2>
         <p>At a 4.8% base rate, accuracy is a trap: a model that always answers &ldquo;legitimate&rdquo; is 95.2% accurate and catches nothing. So PostGuard is reported on PR-AUC and a confusion matrix, against two baselines a person would actually write.</p>
       </div>
-      <div class="tablewrap">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Model comparison table, scrollable">
         <table>
           <thead>
             <tr>
