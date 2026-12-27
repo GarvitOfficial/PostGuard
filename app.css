@@ -391,3 +391,24 @@ tr.best td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- four case studies ---------- */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.case{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:12px}
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.case-verdict{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.case-verdict.ok{color:#bfe0c8;border-color:rgba(95,168,115,.4);background:rgba(95,168,115,.08)}
+.case-verdict.miss{color:#ffcbb8;border-color:rgba(232,84,42,.45);background:rgba(232,84,42,.1)}
+.case h3{font-family:var(--display);font-size:17px;line-height:1.25}
+.case-score{display:flex;align-items:baseline;gap:10px}
+.case-score b{font-family:var(--display);font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.case-score span{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.case-text{font-size:12.5px;line-height:1.65;color:#a8a49c;max-height:190px;overflow:hidden;position:relative}
+.case-text::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,transparent,var(--panel))}
+.case-text mark{background:rgba(232,84,42,.18);color:#ffd0be;border-radius:3px;padding:0 2px;border-bottom:1px solid rgba(232,84,42,.5)}
+.case-text mark.neg{background:rgba(95,168,115,.15);color:#bfe0c8;border-bottom-color:rgba(95,168,115,.5)}
+.case-ledger{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--dim);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:8px 0}
+.case-ledger b{color:var(--cream);font-weight:500}
+.case-cap{font-size:12.5px;color:var(--grey);line-height:1.6}
+.case-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+@media (max-width:1000px){.case-grid{grid-template-columns:1fr}}
