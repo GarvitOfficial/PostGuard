@@ -25,6 +25,7 @@
     <a href="#screen">The screen</a>
     <a href="#measure">Measure</a>
     <a href="#fails">Failures</a>
+    <a href="#cases">Cases</a>
     <a href="#run">Run it</a>
   </nav>
   <div class="runstate" id="runstate" title="Where the model runs">
@@ -153,6 +154,18 @@
     </div>
   </section>
 
+
+  <section class="cases" id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Four postings, scored here</h2>
+        <p>Two scams and two real ads from the held-out split, scored by the model on this page. The ground truth is printed beside every score, including the one where the model is wrong. Highlighted phrases are the terms that moved that score, taken from the same coefficients as the panel above.</p>
+      </div>
+      <div class="case-grid" id="case-grid"></div>
+      <p class="note">The structured chips on each card (logo, company profile, salary, screening questions) are context, not inputs: this model reads the text and the nine signals it derives from the form. Where the two disagree, the text wins - which is exactly what case 4 shows.</p>
+    </div>
+  </section>
+
   <section class="measure" id="measure">
     <div class="wrap">
       <div class="sec-head">
@@ -189,7 +202,7 @@
         <div>
           <h3>Why the evidence is real</h3>
           <p>Every line in the evidence panel is a feature&rsquo;s TF-IDF weight multiplied by its own fitted coefficient, signed. Add them, add the intercept, and you get the margin; the margin goes through the sigmoid to the probability. Nothing is generated after the fact by a second model, and nothing is hidden: negative contributions are shown too.</p>
-          <p>The artifact on this page is that same pipeline refit and exported, and it reproduces the recorded run&rsquo;s held-out confusion matrix to within a single posting.</p>
+          <p>The artifact on this page is that same pipeline refit and exported, and it reproduces the recorded run&rsquo;s held-out confusion matrix to within two postings. The browser runs a separate, smaller fit; the table above describes the notebook's model, not this one.</p>
         </div>
       </div>
     </div>
