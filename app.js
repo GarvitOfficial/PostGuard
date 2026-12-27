@@ -96,7 +96,12 @@
   }
 
   function analyze() {
-    if (!state.engine || state.busy) return;
+    if (state.busy) return;
+    if (!state.engine) {
+      var btn0 = $('#analyze');
+      btn0.querySelector('.btn-label').textContent = 'Loading model\u2026';
+      return;
+    }
     var posting = readForm();
     if (!posting.title.trim() && !posting.description.trim()) {
       $('#description').focus();
@@ -166,14 +171,15 @@
         '<div class="mascot-wrap">' + mascot(b === 'flagged' ? 'is-alert' : b === 'clear' ? 'is-safe' : '') + '</div>' +
         '<div class="verdict-body">' +
           '<span class="band is-' + b + '">' + (b === 'flagged' ? 'flagged for review' : b === 'borderline' ? 'borderline' : 'not flagged') + '</span>' +
-          '<div class="score-line"><span class="score" id="score">' + (reduceMotion ? pct(p) : '0.0%') + '</span><span class="verdict-word">' + word + '</span></div>' +
+          '<div class="score-line"><span class="score" id="score">' + pct(p) + '</span><span class="verdict-word">' + word + '</span></div>' +
           '<p class="verdict-say">' + esc(say) + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="rail">' +
         '<div class="rail-head"><span>scam probability</span><span>threshold ' + state.engine.threshold.toFixed(3) + '</span></div>' +
         '<div class="rail-track"><div class="rail-fill" id="railfill"></div><div class="rail-thr" title="decision threshold"></div></div>' +
-        '<div class="rail-foot"><span>0</span><span>' + bucketNote() + '</span><span>1</span></div>' +
+        '<div class="rail-foot"><span>0</span><span>1</span></div>' +
+        '<p class="rail-note">' + bucketNote() + '</p>' +
       '</div>' +
       '<div>' +
         '<div class="ev-head"><span class="ev-title">What moved this score</span><span class="ev-note">' + fired + ' features fired, ' + shown.length + ' shown</span></div>' +
@@ -185,19 +191,13 @@
           '<div><dt>logit</dt><dd>' + out.logit.toFixed(3) + '</dd></div>' +
           '<div><dt>probability</dt><dd>' + pct(p) + '</dd></div>' +
         '</dl>' +
+        '<p class="rail-note">logit = ' + state.engine.a.toFixed(3) + ' \u00d7 margin ' + (state.engine.b >= 0 ? '+' : '\u2212') + ' ' + Math.abs(state.engine.b).toFixed(3) + ', and probability = sigmoid(logit). That is the Platt fit from the validation split, which is why a margin of 1.121 is 99.6% and not 75%.</p>' +
         '<p class="fine" style="margin-top:12px">Each row is that feature\u2019s TF-IDF weight times its own fitted coefficient, signed. They sum with the intercept to the margin; the margin goes through a sigmoid fitted on the validation split. ' + esc(provenance) + '</p>' +
       '</div>';
 
     var fill = $('#railfill');
-    var scoreEl = $('#score');
-    if (reduceMotion) {
-      fill.style.width = (p * 100) + '%';
-    } else {
-      requestAnimationFrame(function () {
-        fill.style.width = (p * 100) + '%';
-      });
-      countUp(scoreEl, p, 620);
-    }
+    if (reduceMotion) fill.style.width = (p * 100) + '%';
+    else requestAnimationFrame(function () { fill.style.width = (p * 100) + '%'; });
     state.lastProb = p;
   }
 
@@ -391,10 +391,15 @@
       renderCases();
       setRunstate('model ready \u00b7 in-browser', 'is-ready');
       $('#desk-engine').textContent = 'ready \u00b7 in your browser';
+      var btn = $('#analyze');
+      btn.disabled = false;
+      btn.querySelector('.btn-label').textContent = 'Analyze';
       scoreCards();
       loadSample('scam');
     }).catch(function (err) {
       setRunstate('model failed to load', 'is-error');
+      var btnF = $('#analyze');
+      btnF.querySelector('.btn-label').textContent = 'Model unavailable';
       $('#desk-engine').textContent = 'model failed to load';
       $('#result').innerHTML = '<div class="empty"><p class="empty-title">The model did not load.</p><p class="empty-sub">' +
         esc(err.message) + '. Open the page over HTTP (not file://) and reload.</p></div>';
@@ -407,11 +412,15 @@
 
     $('#pad').addEventListener('submit', function (e) { e.preventDefault(); analyze(); });
 
-    $('#description').addEventListener('input', updateCount);
+    $('#description').addEventListener('input', function () { updateCount(); state.source = null; });
+    ['#title', '#company_profile', '#requirements', '#benefits', '#salary_range'].forEach(function (sel) {
+      $(sel).addEventListener('input', function () { state.source = null; });
+    });
 
     $$('.tog').forEach(function (t) {
       t.addEventListener('click', function () {
         t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        state.source = null;
       });
     });
 
