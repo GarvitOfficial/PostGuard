@@ -89,9 +89,9 @@ uvicorn app:app --port 8000        # then open http://localhost:8000
 `contributions`, `ledger`, `intercept`, `threshold`, `band`, `words` and `explain`. `GET /health`
 returns both cut-offs and the published metrics.
 
-`scam_detector.joblib` was pickled by scikit-learn 1.6.1. Newer builds cannot unpickle it
-(`AttributeError: _RemainderColsList`), so if your resolver picks a newer scikit-learn than
-`requirements.txt` pins, install 1.6.1 rather than loosening it.
+`scam_detector.joblib` was pickled by scikit-learn 1.6.1, and newer builds cannot unpickle it
+(`AttributeError: _RemainderColsList`). If your resolver picks something newer, install
+`scikit-learn==1.6.1`; otherwise the server fails at import.
 
 **Rebuild the model.**
 
